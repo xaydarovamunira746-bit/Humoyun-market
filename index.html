@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humoyun Family Market</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f4f8;
+    min-height: 100vh;
+  }
+
+  /* HEADER BANNER */
+  .header {
+    background: #1a5c2e;
+    color: white;
+    text-align: center;
+    padding: 18px 20px 14px;
+    position: relative;
+  }
+  .header .logo-text {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #f8e44a;
+    text-shadow: 2px 2px 0 #0d3a1a;
+  }
+  .header .sub-text {
+    font-size: 14px;
+    color: #b8f0c8;
+    margin-top: 2px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .header .leaves {
+    font-size: 28px;
+    vertical-align: middle;
+    margin: 0 8px;
+  }
+
+  /* TOP PROMO BANNER */
+  .promo-strip {
+    background: #e8252e;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .promo-strip span {
+    background: #f8e44a;
+    color: #c00;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin: 0 6px;
+    font-size: 17px;
+  }
+
+  /* NAV */
+  .nav {
+    background: #217a3c;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    transition: background 0.2s;
+  }
+  .nav a:hover { background: #155a27; }
+  .nav a:last-child { border-right: none; }
+
+  /* HERO SECTION */
+  .hero {
+    display: flex;
+    align-items: stretch;
+    min-height: 320px;
+    background: #fff;
+  }
+  .hero-left {
+    flex: 1;
+    background: #1a5c2e;
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-left .big-title {
+    font-size: 42px;
+    font-weight: 900;
+    color: #f8e44a;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .hero-left .tagline {
+    font-size: 16px;
+    color: #c8f0d8;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .hero-left .cta-btn {
+    display: inline-block;
+    background: #f8e44a;
+    color: #1a5c2e;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 13px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    width: fit-content;
+  }
+  .hero-right {
+    width: 340px;
+    position: relative;
+    overflow: hidden;
+    background: #e8f5ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero-right::before {
+    display: none;
+  }
+  .hero-right .overlay-badge {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a5c2e;
+    color: #f8e44a;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 7px 18px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+
+  /* BANNERS ROW */
+  .banners {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 24px 24px;
+    background: #f0f4f8;
+  }
+  .banner-card {
+    border-radius: 10px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .banner-card.green { background: #1a5c2e; color: white; }
+  .banner-card.yellow { background: #f8e44a; color: #1a3d12; }
+  .banner-card.red { background: #e8252e; color: white; }
+  .banner-card .b-icon { font-size: 32px; }
+  .banner-card .b-title { font-size: 20px; font-weight: 800; line-height: 1.2; }
+  .banner-card .b-desc { font-size: 13px; opacity: 0.85; }
+  .banner-card .b-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 4px;
+    width: fit-content;
+  }
+  .banner-card.yellow .b-tag { background: rgba(26,92,46,0.15); color: #1a5c2e; }
+
+  /* PRODUCTS SECTION */
+  .section-title {
+    text-align: center;
+    padding: 10px 0 18px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a5c2e;
+    letter-spacing: 0.5px;
+  }
+  .products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    padding: 0 24px 28px;
+    background: #f0f4f8;
+  }
+  .product-card {
+    background: white;
+    border-radius: 10px;
+    padding: 16px 14px;
+    text-align: center;
+    border: 1.5px solid #e0ede4;
+  }
+  .product-card .p-icon { font-size: 36px; margin-bottom: 8px; }
+  .product-card .p-name { font-size: 14px; font-weight: 700; color: #1a3d12; }
+  .product-card .p-price { font-size: 18px; font-weight: 900; color: #e8252e; margin-top: 4px; }
+  .product-card .p-old { font-size: 12px; color: #999; text-decoration: line-through; }
+  .product-card .p-badge {
+    display: inline-block;
+    background: #1a5c2e;
+    color: #f8e44a;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-top: 6px;
+  }
+  .add-to-cart {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: #1a5c2e;
+    color: #f8e44a;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .add-to-cart:hover {
+    background: #155a27;
+    transform: translateY(-1px);
+  }
+  .cart-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 0 24px 24px;
+    background: #f0f4f8;
+  }
+  .cart-panel,
+  .message-panel {
+    background: white;
+    border-radius: 14px;
+    border: 1.5px solid #e0ede4;
+    padding: 18px;
+  }
+  .cart-panel h2,
+  .message-panel h2 {
+    font-size: 18px;
+    color: #1a5c2e;
+    margin-bottom: 12px;
+  }
+  .cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 320px;
+    overflow: auto;
+    margin-bottom: 14px;
+  }
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    background: #f8f8f8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .cart-total {
+    font-weight: 800;
+    color: #1a3d12;
+    margin-bottom: 14px;
+  }
+  .checkout-form {
+    display: grid;
+    gap: 10px;
+  }
+  .checkout-form label {
+    font-size: 13px;
+    color: #1a3d12;
+  }
+  .checkout-form input,
+  .checkout-form button,
+  .message-panel textarea {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #cbd9ce;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .checkout-form button,
+  .message-panel button {
+    background: #e8252e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 800;
+  }
+  .message-panel button {
+    margin-top: 8px;
+    background: #1a5c2e;
+  }
+  .message-actions {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .message-log {
+    max-height: 260px;
+    overflow: auto;
+    background: #f0f4f8;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    color: #1a3d12;
+  }
+  .message-log p {
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  /* INFO BAR */
+  .info-bar {
+    background: #217a3c;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0;
+  }
+  .info-item {
+    padding: 18px 10px;
+    text-align: center;
+    color: white;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .info-item:last-child { border-right: none; }
+  .info-item .i-icon { font-size: 24px; margin-bottom: 4px; }
+  .info-item .i-title { font-size: 13px; font-weight: 700; }
+  .info-item .i-sub { font-size: 11px; color: #b8f0c8; margin-top: 2px; }
+
+  /* FOOTER */
+  .footer {
+    background: #0d3a1a;
+    color: #8fd4a0;
+    text-align: center;
+    padding: 16px;
+    font-size: 13px;
+  }
+  .footer strong { color: #f8e44a; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-text">
+    <span class="leaves">🌿</span>
+    Humoyun Family Market
+    <span class="leaves">🌿</span>
+  </div>
+  <div class="sub-text">Oila uchun eng yaxshi mahsulotlar</div>
+</div>
+
+<!-- PROMO STRIP -->
+<div class="promo-strip">
+  Bugungi chegirmalar! &nbsp;
+  <span>-30%</span>
+  Meva va sabzavotlarga &nbsp;|&nbsp;
+  <span>-20%</span>
+  Sutli mahsulotlarga
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <a href="#">Bosh sahifa</a>
+  <a href="#">Mevalar</a>
+  <a href="#">Sabzavotlar</a>
+  <a href="#">Sut mahsulotlari</a>
+  <a href="#">Non va pishiriqlar</a>
+  <a href="#">Go'sht</a>
+  <a href="#">Aksiyalar</a>
+  <a href="#">Bog'lanish</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="big-title">
+      Yangi va<br>Sifatli<br>Mahsulotlar!
+    </div>
+    <div class="tagline">
+      Har kuni yangi yetkazilgan mahsulotlar.<br>
+      Oila uchun eng yaxshi tanlov — Humoyun Market!
+    </div>
+    <a class="cta-btn" href="#">Hoziroq xarid qilish &rarr;</a>
+  </div>
+  <div class="hero-right">
+    <img src="xurshid.jpg" alt="Humoyun Market xo'jayini">
+    <div class="overlay-badge">Bizning xo'jayinimiz</div>
+  </div>
+</div>
+
+<!-- BANNERS -->
+<div class="banners">
+  <div class="banner-card green">
+    <div class="b-icon">🍎</div>
+    <div class="b-title">Yangi Mevalar</div>
+    <div class="b-desc">Har kuni tongdan yetkaziladi</div>
+    <div class="b-tag">Chegirma: -30%</div>
+  </div>
+  <div class="banner-card yellow">
+    <div class="b-icon">🛒</div>
+    <div class="b-title">Bepul Yetkazib Berish</div>
+    <div class="b-desc">100 000 so'mdan yuqori xaridlarga</div>
+    <div class="b-tag">Aksiya davom etmoqda</div>
+  </div>
+  <div class="banner-card red">
+    <div class="b-icon">⭐</div>
+    <div class="b-title">Maxsus Taklif</div>
+    <div class="b-desc">Yangi mijozlarga 15% chegirma</div>
+    <div class="b-tag">Bugun tugaydi!</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div style="background:#f0f4f8;">
+  <div class="section-title">🏷️ 100 ta Mahsulot</div>
+  <div class="products">
+    <div class="product-card">
+      <div class="p-icon">🍎</div>
+      <div class="p-name">Olma (kg)</div>
+      <div class="p-old">18 000 so'm</div>
+      <div class="p-price">14 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍌</div>
+      <div class="p-name">Banan (kg)</div>
+      <div class="p-old">15 000 so'm</div>
+      <div class="p-price">12 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍊</div>
+      <div class="p-name">Apelsin (kg)</div>
+      <div class="p-old">13 000 so'm</div>
+      <div class="p-price">11 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍐</div>
+      <div class="p-name">Nok (kg)</div>
+      <div class="p-old">20 000 so'm</div>
+      <div class="p-price">16 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍑</div>
+      <div class="p-name">Shaftoli (kg)</div>
+      <div class="p-old">22 000 so'm</div>
+      <div class="p-price">18 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍇</div>
+      <div class="p-name">Uzum (kg)</div>
+      <div class="p-old">18 000 so'm</div>
+      <div class="p-price">13 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥭</div>
+      <div class="p-name">Mango (kg)</div>
+      <div class="p-old">30 000 so'm</div>
+      <div class="p-price">25 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍍</div>
+      <div class="p-name">Ananas (kg)</div>
+      <div class="p-old">35 000 so'm</div>
+      <div class="p-price">28 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥭</div>
+      <div class="p-name">Avokado (dona)</div>
+      <div class="p-old">20 000 so'm</div>
+      <div class="p-price">16 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍋</div>
+      <div class="p-name">Limon (kg)</div>
+      <div class="p-old">12 000 so'm</div>
+      <div class="p-price">9 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥕</div>
+      <div class="p-name">Sabzi (kg)</div>
+      <div class="p-old">7 000 so'm</div>
+      <div class="p-price">5 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥬</div>
+      <div class="p-name">Karam (kg)</div>
+      <div class="p-old">8 000 so'm</div>
+      <div class="p-price">6 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🌽</div>
+      <div class="p-name">Makkajo'xori (kg)</div>
+      <div class="p-old">9 000 so'm</div>
+      <div class="p-price">7 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥒</div>
+      <div class="p-name">Bodring (kg)</div>
+      <div class="p-old">10 000 so'm</div>
+      <div class="p-price">8 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍅</div>
+      <div class="p-name">Piyoz (kg)</div>
+      <div class="p-old">8 000 so'm</div>
+      <div class="p-price">6 800 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍆</div>
+      <div class="p-name">Bodring (kg)</div>
+      <div class="p-old">12 000 so'm</div>
+      <div class="p-price">10 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧄</div>
+      <div class="p-name">Sarımsaq (kg)</div>
+      <div class="p-old">30 000 so'm</div>
+      <div class="p-price">26 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧅</div>
+      <div class="p-name">Piyoz (kg)</div>
+      <div class="p-old">10 000 so'm</div>
+      <div class="p-price">8 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥔</div>
+      <div class="p-name">Kartoshka (kg)</div>
+      <div class="p-old">9 000 so'm</div>
+      <div class="p-price">7 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍞</div>
+      <div class="p-name">Non (dona)</div>
+      <div class="p-old">4 000 so'm</div>
+      <div class="p-price">3 200 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥐</div>
+      <div class="p-name">Bulochka (dona)</div>
+      <div class="p-old">5 000 so'm</div>
+      <div class="p-price">4 200 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧀</div>
+      <div class="p-name">Pishloq (kg)</div>
+      <div class="p-old">45 000 so'm</div>
+      <div class="p-price">38 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥛</div>
+      <div class="p-name">Sut (1L)</div>
+      <div class="p-old">8 000 so'm</div>
+      <div class="p-price">6 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍳</div>
+      <div class="p-name">Tuxum (10 dona)</div>
+      <div class="p-old">18 000 so'm</div>
+      <div class="p-price">15 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍯</div>
+      <div class="p-name">Asal (kg)</div>
+      <div class="p-old">70 000 so'm</div>
+      <div class="p-price">60 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥫</div>
+      <div class="p-name">Konserva</div>
+      <div class="p-old">22 000 so'm</div>
+      <div class="p-price">18 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍾</div>
+      <div class="p-name">Mineral suv (1.5L)</div>
+      <div class="p-old">6 000 so'm</div>
+      <div class="p-price">5 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥤</div>
+      <div class="p-name">Gazlangan ichimlik</div>
+      <div class="p-old">10 000 so'm</div>
+      <div class="p-price">8 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">☕</div>
+      <div class="p-name">Qahva qadoq</div>
+      <div class="p-old">28 000 so'm</div>
+      <div class="p-price">24 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍵</div>
+      <div class="p-name">Choy qadoq</div>
+      <div class="p-old">12 000 so'm</div>
+      <div class="p-price">9 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍫</div>
+      <div class="p-name">Shokolad</div>
+      <div class="p-old">13 000 so'm</div>
+      <div class="p-price">10 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍪</div>
+      <div class="p-name">Biskvit</div>
+      <div class="p-old">9 000 so'm</div>
+      <div class="p-price">7 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍿</div>
+      <div class="p-name">Poppkorn</div>
+      <div class="p-old">11 000 so'm</div>
+      <div class="p-price">9 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍎</div>
+      <div class="p-name">Qizil olma (kg)</div>
+      <div class="p-old">20 000 so'm</div>
+      <div class="p-price">16 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍐</div>
+      <div class="p-name">Yashil nok (kg)</div>
+      <div class="p-old">19 000 so'm</div>
+      <div class="p-price">15 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍒</div>
+      <div class="p-name">Gilos (kg)</div>
+      <div class="p-old">25 000 so'm</div>
+      <div class="p-price">21 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍓</div>
+      <div class="p-name">Qulupnay (kg)</div>
+      <div class="p-old">28 000 so'm</div>
+      <div class="p-price">23 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥑</div>
+      <div class="p-name">Avokado (kg)</div>
+      <div class="p-old">35 000 so'm</div>
+      <div class="p-price">30 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🌶️</div>
+      <div class="p-name">Qalampir (kg)</div>
+      <div class="p-old">15 000 so'm</div>
+      <div class="p-price">12 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧈</div>
+      <div class="p-name">Sariyog' (kg)</div>
+      <div class="p-old">60 000 so'm</div>
+      <div class="p-price">52 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥓</div>
+      <div class="p-name">Bekon (kg)</div>
+      <div class="p-old">95 000 so'm</div>
+      <div class="p-price">85 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥩</div>
+      <div class="p-name">Go'sht (kg)</div>
+      <div class="p-old">95 000 so'm</div>
+      <div class="p-price">82 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍗</div>
+      <div class="p-name">Tovuq go'shti (kg)</div>
+      <div class="p-old">55 000 so'm</div>
+      <div class="p-price">47 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🌭</div>
+      <div class="p-name">Kurka (kg)</div>
+      <div class="p-old">65 000 so'm</div>
+      <div class="p-price">55 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧂</div>
+      <div class="p-name">Tuz (kg)</div>
+      <div class="p-old">5 000 so'm</div>
+      <div class="p-price">4 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥛</div>
+      <div class="p-name">Sut (1L)</div>
+      <div class="p-old">8 000 so'm</div>
+      <div class="p-price">6 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧀</div>
+      <div class="p-name">Qatiq (kg)</div>
+      <div class="p-old">24 000 so'm</div>
+      <div class="p-price">20 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥛</div>
+      <div class="p-name">Sut (0.5L)</div>
+      <div class="p-old">4 500 so'm</div>
+      <div class="p-price">3 800 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍨</div>
+      <div class="p-name">Muzqaymoq</div>
+      <div class="p-old">15 000 so'm</div>
+      <div class="p-price">12 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍰</div>
+      <div class="p-name">Pirog (dona)</div>
+      <div class="p-old">25 000 so'm</div>
+      <div class="p-price">21 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥧</div>
+      <div class="p-name">Peyza</div>
+      <div class="p-old">28 000 so'm</div>
+      <div class="p-price">24 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍩</div>
+      <div class="p-name">Ponchik (dona)</div>
+      <div class="p-old">6 000 so'm</div>
+      <div class="p-price">4 800 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍕</div>
+      <div class="p-name">Pizza (yarim)</div>
+      <div class="p-old">40 000 so'm</div>
+      <div class="p-price">33 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥪</div>
+      <div class="p-name">Sendvich</div>
+      <div class="p-old">22 000 so'm</div>
+      <div class="p-price">18 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🌮</div>
+      <div class="p-name">Tako</div>
+      <div class="p-old">20 000 so'm</div>
+      <div class="p-price">16 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍜</div>
+      <div class="p-name">Nudlli sho'rva</div>
+      <div class="p-old">18 000 so'm</div>
+      <div class="p-price">15 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍱</div>
+      <div class="p-name">Bento quti</div>
+      <div class="p-old">55 000 so'm</div>
+      <div class="p-price">48 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">☕</div>
+      <div class="p-name">Kofe (chashka)</div>
+      <div class="p-old">13 000 so'm</div>
+      <div class="p-price">10 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥛</div>
+      <div class="p-name">Kefir (1L)</div>
+      <div class="p-old">15 000 so'm</div>
+      <div class="p-price">12 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍹</div>
+      <div class="p-name">Mevali sharbat</div>
+      <div class="p-old">18 000 so'm</div>
+      <div class="p-price">14 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧊</div>
+      <div class="p-name">Muz kubiklari</div>
+      <div class="p-old">5 000 so'm</div>
+      <div class="p-price">4 200 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍺</div>
+      <div class="p-name">Pivo (0.5L)</div>
+      <div class="p-old">12 000 so'm</div>
+      <div class="p-price">10 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍷</div>
+      <div class="p-name">Sharob (shisha)</div>
+      <div class="p-old">90 000 so'm</div>
+      <div class="p-price">80 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥯</div>
+      <div class="p-name">Bagel</div>
+      <div class="p-old">7 000 so'm</div>
+      <div class="p-price">5 800 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧂</div>
+      <div class="p-name">Qiymli tuz</div>
+      <div class="p-old">8 000 so'm</div>
+      <div class="p-price">6 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍕</div>
+      <div class="p-name">Mini pizza</div>
+      <div class="p-old">25 000 so'm</div>
+      <div class="p-price">21 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍟</div>
+      <div class="p-name">Kartoshka fri</div>
+      <div class="p-old">20 000 so'm</div>
+      <div class="p-price">17 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍔</div>
+      <div class="p-name">Burger</div>
+      <div class="p-old">28 000 so'm</div>
+      <div class="p-price">24 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥪</div>
+      <div class="p-name">Tost</div>
+      <div class="p-old">18 000 so'm</div>
+      <div class="p-price">15 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧃</div>
+      <div class="p-name">Shaftoli sharbati</div>
+      <div class="p-old">16 000 so'm</div>
+      <div class="p-price">13 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥛</div>
+      <div class="p-name">Sutli ichimlik</div>
+      <div class="p-old">12 000 so'm</div>
+      <div class="p-price">10 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥐</div>
+      <div class="p-name">Krenadel</div>
+      <div class="p-old">10 000 so'm</div>
+      <div class="p-price">8 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🫐</div>
+      <div class="p-name">Yovvoyi olcha (kg)</div>
+      <div class="p-old">30 000 so'm</div>
+      <div class="p-price">25 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍰</div>
+      <div class="p-name">Keks</div>
+      <div class="p-old">22 000 so'm</div>
+      <div class="p-price">18 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥛</div>
+      <div class="p-name">Sut (2L)</div>
+      <div class="p-old">15 000 so'm</div>
+      <div class="p-price">12 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍤</div>
+      <div class="p-name">Qovurilgan qisqichbaqa</div>
+      <div class="p-old">80 000 so'm</div>
+      <div class="p-price">68 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧁</div>
+      <div class="p-name">Kek</div>
+      <div class="p-old">14 000 so'm</div>
+      <div class="p-price">11 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧊</div>
+      <div class="p-name">Muzlatilgan meva</div>
+      <div class="p-old">35 000 so'm</div>
+      <div class="p-price">29 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍗</div>
+      <div class="p-name">Qovurilgan tovuq</div>
+      <div class="p-old">58 000 so'm</div>
+      <div class="p-price">48 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥓</div>
+      <div class="p-name">Tuxum tovuq</div>
+      <div class="p-old">20 000 so'm</div>
+      <div class="p-price">17 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍖</div>
+      <div class="p-name">Mol go'shti (kg)</div>
+      <div class="p-old">120 000 so'm</div>
+      <div class="p-price">110 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥚</div>
+      <div class="p-name">Tuxum (20 dona)</div>
+      <div class="p-old">32 000 so'm</div>
+      <div class="p-price">28 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧀</div>
+      <div class="p-name">Pishloq bo'lagi</div>
+      <div class="p-old">25 000 so'm</div>
+      <div class="p-price">21 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍯</div>
+      <div class="p-name">Shr kraft</div>
+      <div class="p-old">45 000 so'm</div>
+      <div class="p-price">38 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧂</div>
+      <div class="p-name">Tabiiy tuz</div>
+      <div class="p-old">5 500 so'm</div>
+      <div class="p-price">4 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥜</div>
+      <div class="p-name">Yong'oq aralashmasi</div>
+      <div class="p-old">35 000 so'm</div>
+      <div class="p-price">30 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧃</div>
+      <div class="p-name">Apelsin sharbati</div>
+      <div class="p-old">18 000 so'm</div>
+      <div class="p-price">15 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧋</div>
+      <div class="p-name">Sutli kokteyl</div>
+      <div class="p-old">16 000 so'm</div>
+      <div class="p-price">13 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍞</div>
+      <div class="p-name">Dukkak non</div>
+      <div class="p-old">6 000 so'm</div>
+      <div class="p-price">5 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🧈</div>
+      <div class="p-name">Sariyog' bo'lagi</div>
+      <div class="p-old">48 000 so'm</div>
+      <div class="p-price">42 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍳</div>
+      <div class="p-name">Qovurilgan tuxum</div>
+      <div class="p-old">12 000 so'm</div>
+      <div class="p-price">10 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥗</div>
+      <div class="p-name">Salat aralashmasi</div>
+      <div class="p-old">22 000 so'm</div>
+      <div class="p-price">18 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🌶️</div>
+      <div class="p-name">Qalampir aralash</div>
+      <div class="p-old">14 000 so'm</div>
+      <div class="p-price">11 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥨</div>
+      <div class="p-name">Pishiriqdan</div>
+      <div class="p-old">9 000 so'm</div>
+      <div class="p-price">7 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍵</div>
+      <div class="p-name">Zanjabil choyi</div>
+      <div class="p-old">13 000 so'm</div>
+      <div class="p-price">11 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍧</div>
+      <div class="p-name">Muzli shirinlik</div>
+      <div class="p-old">18 000 so'm</div>
+      <div class="p-price">15 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🥩</div>
+      <div class="p-name">Mol go'shti file</div>
+      <div class="p-old">130 000 so'm</div>
+      <div class="p-price">118 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🛒</div>
+      <div class="p-name">Savatcha to'plami</div>
+      <div class="p-old">40 000 so'm</div>
+      <div class="p-price">34 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍐</div>
+      <div class="p-name">Shirin nok</div>
+      <div class="p-old">22 000 so'm</div>
+      <div class="p-price">18 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍫</div>
+      <div class="p-name">Shirin shokolad</div>
+      <div class="p-old">14 000 so'm</div>
+      <div class="p-price">11 500 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+    <div class="product-card">
+      <div class="p-icon">🍭</div>
+      <div class="p-name">Shirinlik qutisi</div>
+      <div class="p-old">18 000 so'm</div>
+      <div class="p-price">15 000 so'm</div>
+      <div class="p-badge">Yangi</div>
+    </div>
+  </div>
+</div>
+
+<div class="cart-section">
+  <div class="cart-panel">
+    <h2>Savatcha va xarid</h2>
+    <p style="margin-bottom:14px; color:#556b4d; font-size:14px; line-height:1.5;">
+      Bu yerda savatchaga qo'shilgan barcha mahsulotlar ko'rsatiladi. Ism, familya va to'lov miqdorini kiriting, so'ngra xaridni yakunlash tugmasini bosing.
+    </p>
+    <div id="cart-items" class="cart-items">
+      <p>Savatcha bo'sh. Mahsulot tanlang yoki pastdagi “Savatchaga qo'sh” tugmasini bosing.</p>
+    </div>
+    <div class="cart-total">Jami: <span id="cart-total">0</span> so'm</div>
+    <div class="checkout-form">
+      <label>Ism</label>
+      <input id="buyer-name" placeholder="Ismingizni kiriting">
+      <label>Familya</label>
+      <input id="buyer-family" placeholder="Familyangizni kiriting">
+      <label>To'lov miqdori</label>
+      <input id="buyer-payment" type="number" placeholder="To'lov miqdorini kiriting">
+      <button id="checkout-btn">Xaridni yakunlash</button>
+    </div>
+  </div>
+  <div class="message-panel">
+    <h2>Mijozlar bilan suhbat</h2>
+    <p style="margin-bottom:12px; color:#556b4d; font-size:14px; line-height:1.5;">Quyidagi tugmalar mijoz so'rovlarini ifodalaydi. Siz xo'jayin sifatida javob berasiz.</p>
+    <div class="message-actions">
+      <button data-msg="Iltimos, mahsulotlarni arzonlattirib bering.">Mijoz: Arzonlattirib bering</button>
+      <button data-msg="Savatcha bo'limiga mahsulot qo'shsin.">Mijoz: Savatcha</button>
+      <button data-msg="Menga yordam bering: qanday buyurtma berish kerak?">Mijoz: Yordam</button>
+      <button data-msg="Ism va familya yozib to'lovni amalga oshirishim kerak.">Mijoz: To'lov</button>
+    </div>
+    <textarea id="custom-message" rows="4" placeholder="Mijoz xabarini yozing..."></textarea>
+    <button id="send-message-btn">Xabar yuborish</button>
+    <div class="message-log" id="message-log">
+      <p><strong>Mijoz:</strong> Salom, qanday mahsulotlar bor?</p>
+    </div>
+  </div>
+</div>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+  <div class="info-item">
+    <div class="i-icon">🕗</div>
+    <div class="i-title">Ish vaqti</div>
+    <div class="i-sub">08:00 — 22:00</div>
+  </div>
+  <div class="info-item">
+    <div class="i-icon">📍</div>
+    <div class="i-title">Manzil</div>
+    <div class="i-sub">Humoyun ko'chasi, 12</div>
+  </div>
+  <div class="info-item">
+    <div class="i-icon">📞</div>
+    <div class="i-title">Telefon</div>
+    <div class="i-sub">+998 90 123 45 67</div>
+  </div>
+  <div class="info-item">
+    <div class="i-icon">🚚</div>
+    <div class="i-title">Yetkazib berish</div>
+    <div class="i-sub">Shahar bo'ylab</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  &copy; 2026 <strong>Humoyun Family Market</strong> — Barcha huquqlar himoyalangan.
+  Sifat va xizmat bizning ustuvorligimiz!
+</div>
+
+<script>
+  const cart = [];
+  const cartItemsEl = document.getElementById('cart-items');
+  const cartTotalEl = document.getElementById('cart-total');
+  const buyerName = document.getElementById('buyer-name');
+  const buyerFamily = document.getElementById('buyer-family');
+  const buyerPayment = document.getElementById('buyer-payment');
+  const checkoutBtn = document.getElementById('checkout-btn');
+  const messageLog = document.getElementById('message-log');
+  const customMessage = document.getElementById('custom-message');
+  const sendMessageBtn = document.getElementById('send-message-btn');
+
+  function parsePrice(text) {
+    return Number(text.replace(/[^0-9]/g, '')) || 0;
+  }
+
+  function formatPrice(value) {
+    return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+  function updateCart() {
+    cartItemsEl.innerHTML = '';
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = '<p>Savatcha bo\'sh.</p>';
+      cartTotalEl.textContent = '0';
+      return;
+    }
+    cart.forEach(item => {
+      const itemEl = document.createElement('div');
+      itemEl.className = 'cart-item';
+      itemEl.innerHTML = `<span>${item.name}</span><span>${formatPrice(item.price)} so'm</span>`;
+      cartItemsEl.appendChild(itemEl);
+    });
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    cartTotalEl.textContent = formatPrice(total);
+  }
+
+  function addMessage(text, sender = 'Mijoz') {
+    const p = document.createElement('p');
+    p.innerHTML = `<strong>${sender}:</strong> ${text}`;
+    messageLog.appendChild(p);
+    messageLog.scrollTop = messageLog.scrollHeight;
+  }
+
+  function getBossReply(text) {
+    if (/arzon|chegirma|arzonlattir|narx/i.test(text)) {
+      return 'Yoʻq, hozirda bu mahsulotga chegirma yoʻq.';
+    }
+    if (/savatcha|qoʻsh|qosh|qo'sh/i.test(text)) {
+      return 'Yoʻq, bu mahsulot hozircha savatchaga qoʻshilmaydi. Boshqa tanlov qiling.';
+    }
+    if (/yordam/i.test(text)) {
+      return 'Yoʻq, yordam bera olmayman. Savollaringizni aniqlab bering.';
+    }
+    if (/to'lov|tolov|payment/i.test(text)) {
+      return 'Yoʻq, ushbu toʻlov usuli qabul qilinmaydi.';
+    }
+    const replies = [
+      'Yoʻq, bunday iltimosni qabul qila olmayman.',
+      'Yoʻq, bu hozircha imkonsiz.',
+      'Yoʻq, boshqa mahsulotni koʻrib chiqamiz.',
+      'Yoʻq, bu narxni kamaytira olmayman.'
+    ];
+    return replies[Math.floor(Math.random() * replies.length)];
+  }
+
+  document.querySelectorAll('.product-card').forEach(card => {
+    const nameEl = card.querySelector('.p-name');
+    const priceEl = card.querySelector('.p-price');
+    if (!nameEl || !priceEl) return;
+    const name = nameEl.textContent.trim();
+    const price = parsePrice(priceEl.textContent);
+    const button = document.createElement('button');
+    button.className = 'add-to-cart';
+    button.textContent = 'Savatchaga qo\'sh';
+    button.addEventListener('click', () => {
+      cart.push({ name, price });
+      updateCart();
+      addMessage(`${name} savatchaga qo'shildi. Jami: ${formatPrice(cart.reduce((sum, item) => sum + item.price, 0))} so'm.`);
+    });
+    card.appendChild(button);
+  });
+
+  checkoutBtn.addEventListener('click', () => {
+    const name = buyerName.value.trim();
+    const family = buyerFamily.value.trim();
+    const payment = Number(buyerPayment.value);
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    if (!name || !family || cart.length === 0) {
+      addMessage('Iltimos, ism, familya va savatchani to\'ldiring.');
+      return;
+    }
+    if (!payment || payment < total) {
+      addMessage(`To'lov etarli emas. Jami ${formatPrice(total)} so'm kerak.`);
+      return;
+    }
+    addMessage(`${name} ${family} xarid qildi. Umumiy: ${formatPrice(total)} so'm. To'lov: ${formatPrice(payment)} so'm.`);
+    cart.length = 0;
+    updateCart();
+    buyerName.value = '';
+    buyerFamily.value = '';
+    buyerPayment.value = '';
+  });
+
+  document.querySelectorAll('.message-actions button').forEach(button => {
+    button.addEventListener('click', () => {
+      const msg = button.dataset.msg || button.textContent;
+      addMessage(msg, 'Mijoz');
+      setTimeout(() => {
+        addMessage(getBossReply(msg), "Xo'jayin");
+      }, 600);
+    });
+  });
+
+  sendMessageBtn.addEventListener('click', () => {
+    const text = customMessage.value.trim();
+    if (!text) return;
+    addMessage(text, 'Mijoz');
+    customMessage.value = '';
+    setTimeout(() => {
+      addMessage(getBossReply(text), "Xo'jayin");
+    }, 600);
+  });
+
+  updateCart();
+</script>
+
+</body>
+</html>
